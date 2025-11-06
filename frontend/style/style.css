@@ -1,0 +1,196 @@
+/*************************************************************************************************************/
+
+
+/*************************************************************************************************************/
+
+
+/*************************************************************************************************************/
+
+
+/*bitte code schena schreim jungs...dawei soid des nur funktionieren*/
+
+#ride-input-tab {
+    width: 100vw;
+    height: 120vh;
+    display: flex;
+    color: var(--colorDark);
+    /*background-color: var(--colorDark);
+    color: var(--colorBright);
+    margin-top: -2vw;*/
+}
+
+#ride-input-tab div {
+    padding-top: 10%;
+    width: 50%;
+}
+
+#register-ride-content {
+    padding: 0% 10%;
+}
+
+#register-ride-forum {
+    font-size: 0.8rem;
+    padding-top: 2%;
+}
+
+#form_head input {
+    border: solid 1.5px var(--colorDark);
+    border-radius: 5px;
+    width: 70%;
+    height: 4.5vh;
+    background-color: var(--colorBright);
+    padding: 1%;
+}
+
+#form_head input:last-child {
+    width: auto;
+}
+
+
+/************************Change Ride form********************************/
+
+#form_head_change_ride {
+    padding-left: 30px;
+    color: var(--colorDark);
+}
+
+.table-input-change-ride {
+    padding-top: 2vh;
+    grid-column-start: 1;
+    grid-column-end: 3;
+    margin-left: 4vw;
+    margin-right: 20px;
+}
+
+#form_headline_change_ride {
+    text-align: center;
+}
+
+.label_change_ride {
+    margin-right: 120px;
+    width: 150px;
+}
+
+
+/*************************************************************************************************************/
+
+#ride-finder-tab {
+    width: 100vw;
+    height: 120vh;
+    position: relative;
+    background-color: var(--colorDark);
+}
+
+#ride-finder-tab #headline-table {
+    position: relative;
+    left: 5%;
+    margin: 5%;
+    font-size: 4rem;
+}
+
+#ride-finder-tab img {
+    position: absolute;
+    width: 110%;
+    z-index: 1;
+}
+
+.ride-finder-tab-content {
+    color: var(--colorBright);
+    position: absolute;
+    z-index: 2;
+}
+
+
+/*TABELLE********************************************************************/
+
+#ride-finder-table {
+    border-collapse: collapse;
+    color: var(--colorBright);
+    margin: 0 5%;
+    font-size: 1rem;
+    min-width: 400px;
+    width: 85vw;
+}
+
+table {
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#ride-finder-table thead tr {
+    text-align: left;
+    background-color: var(--colorDark);
+    padding: 2% 0;
+}
+
+#ride-finder-table th:first-child {
+    width: 12%;
+}
+
+#ride-finder-table th:nth-child(2) {
+    width: 8%;
+}
+
+#ride-finder-table th:nth-child(6) {
+    width: 13%;
+}
+
+#ride-finder-table th:nth-child(7) {
+    width: 12%;
+}
+
+#ride-finder-table td:nth-child(6) {
+    width: inherit;
+    text-align: right;
+    padding-right: 1%;
+}
+
+#ride-finder-table th,
+#ride-finder-table td {
+    padding: 1.5% 2%;
+}
+
+#ride-finder-table tbody tr {
+    border-bottom: 1px solid var(--colorInactive);
+    background-color: rgba(16, 22, 31, 0.5);
+}
+
+#ride-finder-table tbody tr:nth-of-type(even) {
+    background-color: rgba(16, 22, 31, 0.8);
+}
+
+#ride-finder-table tbody tr:last-of-type {
+    border-bottom: 5px solid var(--colorDark);
+}
+
+.table-settings {
+    width: fit-content;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.table-setting-button {
+    outline: inherit;
+    background: transparent;
+    border: none;
+    font: inherit;
+}
+
+.table-setting-button:hover {
+    cursor: pointer;
+}
+
+#ride-input-tab {
+    display: none;
+}
+
+
+/***
+
+.table-setting {
+    outline: inherit;
+    background: transparent;
+    border: none;
+    font: inherit;
+}
+**/

@@ -1,0 +1,76 @@
+<app-navbar></app-navbar>
+<div class="full-Page" [ngClass]="{'noScroll': showDriver}">
+
+  <div class="menu-box-main">
+    <div class="menu-boxes">
+
+      <button (click)="showFilter = !showFilter; ridesCategory = 'filter'" routerLink="/rides"
+              class="filter-button" [ngClass]="{'active': ridesCategory === 'filter'}">
+        <img src="./img/icons/filter.png" alt="">
+        <p>Filter</p>
+      </button>
+
+
+      <button (click)="getRidesPerButton('available'); showFilter=false"
+              class="filter-button" [ngClass]="{'active': ridesCategory === 'available'}">
+        <img src="./img/icons/no_filter.png" alt="">
+        <p>Available</p>
+      </button>
+
+      <button *ngIf="sessionStorage.getItem('isloged') == 'true'"
+              (click)="getRidesPerButton('booked'); showFilter=false"
+              class="filter-button" [ngClass]="{'active': ridesCategory === 'booked'}">
+        <img src="./img/icons/favorites.png" alt="">
+        <p>Booked</p>
+      </button>
+
+      <button *ngIf="sessionStorage.getItem('isloged') == 'true'"
+              (click)="getRidesPerButton('offered'); showFilter=false"
+              class="filter-button" [ngClass]="{'active': ridesCategory === 'offered'}">
+        <img src="./img/icons/own_rides.png" alt="">
+        <p>My rides</p>
+      </button>
+    </div>
+
+    <form *ngIf="showFilter" [formGroup]="filterOption" (ngSubmit)="filterFunction()">
+      <p class="filter-title">Filter Options:</p>
+      <input placeholder="From" formControlName="from">
+      <input placeholder="To" formControlName="to">
+      <div class="date-box">
+        <input placeholder="Date" onfocus="(this.type='date')"
+               onblur="(this.type='text')" formControlName="date">
+        <input placeholder="Time" onfocus="(this.type='time')"
+               onblur="(this.type='text')" formControlName="time">
+      </div>
+      <div class="center-button">
+        <button (click)="clearFilters()">Clear Filters</button>
+        <button (click)="toggleState()">Apply Filter</button>
+      </div>
+    </form>
+    <div class="booked-button">
+      <button [title]="{showPastRidesTitle}" *ngIf="ridesCategory=='booked'||ridesCategory=='ranking'" (click)="changeBookedRides()">{{ showPastRidesText }}</button>
+    </div>
+    <div class="br"></div>
+  </div>
+  <div class="content">
+
+    <ul>
+      <li *ngFor="let ride of rides">
+        <div class="rideItemView" (click)="showDriver=true;driver=ride.driver; selectedRide=ride">
+          <app-map-all class="map" [ride]="ride"></app-map-all>
+          <div class="text">
+            <p>From: {{ ride.placeOfDeparture }}</p>
+            <p>To: {{ ride.placeOfArrival }}</p>
+            <div class="dateRow">
+              <p>{{ ride.departureTime | date: 'EEE, dd.MM.yyyy' }}</p>
+              <p>{{ ride.departureTime | date: 'hh:mm' }}</p>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <app-driver-ride-view *ngIf="showDriver" (stateChangeDriver)="onStateChangeDriver($event)"
+                        [driverString]="driver" [selectedRide]="selectedRide" [category]="ridesCategory"></app-driver-ride-view>
+</div>
+

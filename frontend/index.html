@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrivUs</title>
+    <link rel="stylesheet" href="./style/default.css">
+    <link rel="stylesheet" href="./style/home.css">
+    <link rel="stylesheet" href="./style/reason.css">
+    <link rel="stylesheet" href="./style/rides.css">
+    <script src="script/script.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <script>
+        ScrollReveal({
+            reset: true
+        });
+    </script>
+
+</head>
+
+<body>
+
+    <div id="home">
+        <h3 class="title">DrivUs</h3>
+        <div class="home-box1">
+            <div id="info-display">
+                <div id="info-content">
+                    <p id="info-box-headline">Help us protect the world,<br> while we help you reach <br>your destination!</p>
+                    <div id="usefull-buttons">
+                        <a href="#animatedTable">Request a ride</a>
+                        <a href="#register-section" onclick="showRegister()">Register a ride</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+        
+        <div class="home-box2">
+
+            <div class="linear-fade"></div>
+
+           
+
+        </div>
+    </div>
+    <!--<login-field></login-field>-->
+    <user-details></user-details>
+    
+    
+
+    
+
+
+    <div id="reason">
+        <div id="reason-image">
+        </div>
+
+        <div id="reason-content">
+            <h3>Why<br> DrivUs?</h3>
+            <p>We want to help everyone get to their destination comfortably and easily.<br>With Drivus you can save money, make new friends and also contribute to climate protection!<br></p>
+        </div>
+    </div>
+
+    
+       
+
+    <div id="rides-tabs">
+        <ul>
+            <li>
+                <div id="available-rides-title" class="tab" onclick="showRides()">Available Rides</div>
+            </li>
+            <li>
+                <div id="register-rides-title" class="tab" onclick="showRegister()">Register Ride</div>
+            </li>
+        </ul>
+    </div>
+
+    <div id="rides">
+
+        <div id="rides-content">
+
+            <ride-table id="animatedTable"></ride-table>
+            <div id="register-section">
+                <users-option id="register-ride"></users-option>
+                <div id="errorWrongInputNewRide"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!--<form id="form-new-log-in">
+    
+        <div id="edit-ride-image"></div>
+    
+        <div class="grid-item">
+            <label for="abfort">Name</label>
+            <input type="text" id="abfort" name="abfort" value="PLACE_OF_DEPARTURE">
+        </div>
+    
+        <div class="register-button-center">
+            <input type="button" id="edit-submit" value="save" onclick="saveChanges(RIDE_ID)">
+        </div>
+    </form>-->
+    
+
+    
+    
+    <footer></footer>
+
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+<div class="row">
+  <div class="contains-logo">
+    <div class="logoContainer" (click)="navigateHome()">
+    </div>
+  </div>
+
+  <div class="navigation">
+    <a routerLink="/rides" routerLinkActive="active">Available Rides</a>
+    <a routerLink="/register" routerLinkActive="active">Register a Ride</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    <a [routerLink]="link" (click)="logedButton($event)" routerLinkActive="active">{{ LogedInText }}</a>
+
+  </div>
+</div>

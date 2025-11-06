@@ -1,0 +1,48 @@
+<div class="login-window">
+  <div class="login-box">
+    <form [formGroup]="login" (ngSubmit)="loginFunction()">
+      <p class="back-button" routerLink="/"><</p>
+      <p class="log-title">Log In</p>
+
+      <div class="input-box">
+        <input
+          placeholder="Username"
+          formControlName="username"
+          (input)="onUsernameInput($event)"
+          (focus)="showSuggestions = true"
+          (blur)="hideSuggestions()">
+        <img src="../img/icons/benutzer.png" alt="no image">
+      </div>
+      <!--<ul *ngIf="showSuggestions && filteredSuggestions.length > 0" class="autocomplete-list">
+        <p *ngFor="let suggestion of filteredSuggestions; let i = index"
+           [class.highlighted]="i === highlightedIndex" id="filterdUsernames">-->
+          <!-- (click)="selectSuggestion(suggestion.username)" id="filterdUsernames">-->
+      <!-- {{ suggestion }}
+     </p>
+
+      </ul>-->
+
+
+      <span *ngIf="!login.get('username')?.valid && login.get('username')?.touched"
+            class="help-block">Username is required!</span>
+
+      <div class="input-box">
+        <input placeholder="Password" formControlName="password" type="password">
+        <img src="../img/icons/lock.png" alt="no image">
+      </div>
+      <span *ngIf="!login.get('password')?.valid && login.get('password')?.touched"
+            class="help-block">Password is required!</span>
+
+      <button class="login-button">Log in</button>
+
+      <span *ngIf="loginError" class="error-message">
+        Invalid username or password!
+      </span>
+
+      <div class="sign-in-link">
+        <label>Don't have an account yet?</label>
+        <a href="/signup">Sign up for free</a>
+      </div>
+    </form>
+  </div>
+</div>
